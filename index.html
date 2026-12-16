@@ -15,7 +15,7 @@
 <meta name="claude:search" content="A red and white bilingual (Chinese and English) research progress site for a master's project on early detection of structural heart disease from ECG and EHR data. It opens with a light frosted hero of faint red ECG traces and a glass heart cut open like an anatomy diagram, filling the lower right of the hero beside a big top-left title, cropped by the bottom edge, with callouts for pulmonary hypertension, valvular disease and heart failure, then shows planned versus actual progress bars with a 21-week timeline, stacked cards for each project phase with tick boxes, numbered supervisor meeting notes, a publication library of paper cards that open a full summary page (abstract, methods, results, discussion, limitations), and a day planner for gym, tutoring and study blocks. Like an agency landing page or study tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --red:#e3122b;--red-press:light-dark(#b80d22,#ff4d61);--red-deep:#8f0a1c;--red-soft:light-dark(#ffe8eb,#3a1418);--red-tint:light-dark(#ffc2c9,#6b1d27);
@@ -212,7 +212,18 @@ b,.stats,.num,.brow,.weeks,.tm,.no,.dt{font-variant-numeric:tabular-nums}
 @media(max-width:900px){.ph{position:relative;top:0;grid-template-columns:minmax(0,1fr);min-height:0}.art{order:-1}}
 /* phone layout */
 .bar::before{content:'';position:fixed;left:0;right:0;top:0;height:72px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);opacity:0;transition:opacity .2s;pointer-events:none;z-index:-1}
-@media(max-width:700px){body.scrolled .bar::before,body:has(.page.open) .bar::before{opacity:1}}
+body.scrolled .bar::before,body:has(.page.open) .bar::before{opacity:1}
+/* design pass */
+:lang(zh-Hans) body{font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif}
+.gapl{grid-column:1/-1;justify-self:start;margin-left:clamp(0px,calc(var(--gl) - 4.5em),calc(100% - 9em));font-style:normal;font-size:13px;font-weight:600;color:var(--red-press);white-space:nowrap;line-height:1}
+body:has(.page.open) .tabs a:not(.tpg).on{background:none;color:#222}
+.empty{min-height:220px;display:grid;place-items:center;align-content:center;gap:6px;line-height:1.7}
+.hero .lead .l1{text-wrap:pretty}
+@media(max-width:640px){
+  .float{grid-template-columns:minmax(0,1fr);row-gap:4px}
+  .float .pill{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
+  #progress{padding-top:64px}
+}
 @media(max-width:640px){
   .ph{padding:20px 18px;gap:16px}
   .ph .art{padding:6px}.ph .art svg{width:100%;max-height:none}
@@ -385,14 +396,16 @@ html{scroll-snap-type:y proximity}
   #weeks .ph ul{margin-top:clamp(4px,1dvh,14px)}
   #weeks .ph li{padding:clamp(4px,1dvh,10px) 0}
   /* a phase with many tasks keeps its picture beside the heading and lists tasks in two columns underneath, so it still fits one screen */
-  #weeks .ph.many{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(20px,2.4vw,36px);row-gap:0}
+  #weeks .ph.many{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(20px,2.4vw,36px);row-gap:0}
   #weeks .ph.many>div:first-child{display:contents}
   #weeks .ph.many .when,#weeks .ph.many h3,#weeks .ph.many .meter,#weeks .ph.many .cnt{grid-column:1}
   #weeks .ph.many .art{grid-column:2;grid-row:1/5;align-self:stretch;margin-bottom:clamp(8px,1.4dvh,16px)}
-  #weeks .ph.many .art svg{max-height:clamp(120px,24dvh,240px)}
+  #weeks .ph.many .art svg{width:100%;height:clamp(150px,min(31dvh,50dvh - 170px),330px);max-height:none}
   #weeks .ph.many ul{grid-column:1/-1;grid-row:5;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}  #weeks .ph .t{font-size:clamp(14px,2dvh,16px)}
   #weeks .ph .n{font-size:clamp(12px,1.75dvh,14px);line-height:1.35}
   #weeks .art svg{max-height:calc(100dvh - 240px)}
+  #weeks .ph:not(.many) .art{padding:clamp(16px,2.4vw,32px)}
+  #weeks .ph:not(.many) .art svg{width:100%;height:100%;max-height:none}
 }
 @media(max-width:900px){html{scroll-snap-type:none}#progress{min-height:0;display:block}}</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 28C6 21 2 15 4 9.5 6 4.8 12 4 16 8.6 20 4 26 4.8 28 9.5 30 15 26 21 16 28Z%27 fill=%27%23e3122b%27/%3E%3Cpath d=%27M5 16h6l2-4 3 8 2-5h9%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.2%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
@@ -575,8 +588,8 @@ const NOW = Math.max(1, Math.min(TOTALW, Math.floor((today - START) / 864e5 / 7)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);
 
-let lang = 'zh';
-try { if (localStorage.getItem('mres-lang') === 'en') lang = 'en'; } catch (e) {}
+let lang = 'zh', sc = false; // sc: show the Chinese text in simplified characters
+try { const v = localStorage.getItem('mres-lang'); if (v === 'en') lang = 'en'; if (v === 'sc') sc = true; } catch (e) {}
 const L = o => (o && typeof o === 'object') ? o[lang] : o;
 
 const T = {
@@ -595,7 +608,7 @@ zh: { nProg: '進度', nWeeks: '週計劃', nMeet: '導師會議', nPlan: '時�
   foot: '內容根據「心臟病早期檢測模型訓練」對話、Daily Routine 文件、研究計劃及 12 月 12 日 MIMIC-IV-ECG 文件整理，截至 2026 年 12 月 15 日。',
   week: w => `第 ${w} 週`, weeks: (a, b) => `第 ${a}–${b} 週`, nowChip: '目前 · ',
   ptitle: (w, a, g) => g > 0 ? `第 ${w} 週已完成 ${a}%，<span class="g">比計劃落後 ${g} 個百分點</span>` : `第 ${w} 週已完成 ${a}%，<span class="g">與計劃一致</span>`,
-  planned: '計劃進度', actual: '實際進度', behind: g => `落後 ${g}%`, today: '今日',
+  planned: '計劃進度', actual: '實際進度', behind: g => `比計劃落後 ${g}%`, today: '今日',
   actualCard: '實際完成', tasksOf: (n, m, p) => `${n} / ${m} 項任務 · 計劃應為 ${p}%`, nextUp: '下一步',
   doneOf: (n, m) => `${n} / ${m} 已完成`, doneWk: d => `第 ${d} 週完成`, late: '已延遲', planWk: p => `第 ${p} 週`,
   actLabel: '後續工作：', chatLabel: '會後 Discord 跟進（至下次會議前）', noteLabel: '我的筆記（準確日期、補充）', notePh: '例如：12 月 4 日於 Teams 會面，他亦提到……',
@@ -621,7 +634,7 @@ en: { nProg: 'Progress', nWeeks: 'Weekly plan', nMeet: 'Meetings', nPlan: 'Timet
   foot: 'Compiled from the heart disease early detection model training session, the Daily Routine document, the research plan and the 12 December MIMIC-IV-ECG document, as of 15 December 2026.',
   week: w => `Week ${w}`, weeks: (a, b) => `Weeks ${a}–${b}`, nowChip: 'Now · ',
   ptitle: (w, a, g) => g > 0 ? `Week ${w}: ${a}% done, <span class="g">${g} points behind plan</span>` : `Week ${w}: ${a}% done, <span class="g">on plan</span>`,
-  planned: 'Planned', actual: 'Actual', behind: g => `${g}% behind`, today: 'Today',
+  planned: 'Planned', actual: 'Actual', behind: g => `${g}% behind plan`, today: 'Today',
   actualCard: 'Actually done', tasksOf: (n, m, p) => `${n} of ${m} tasks · plan says ${p}%`, nextUp: 'Next up',
   doneOf: (n, m) => `${n} of ${m} done`, doneWk: d => `Done wk ${d}`, late: 'Overdue', planWk: p => `Wk ${p}`,
   actLabel: 'Next: ', chatLabel: 'Discord follow-up (until the next meeting)', noteLabel: 'My notes (exact date, extra points)', notePh: 'e.g. Met on Teams on 4 Dec; he also mentioned…',
@@ -757,7 +770,7 @@ function renderProgress() {
   $('ptitle').innerHTML = t('ptitle')(NOW, a, g);
   $('bars').innerHTML =
     `<div class="brow"><span>${t('planned')}</span><b>${p}%</b><div class="trk"><i style="width:${p}%"></i></div></div>` +
-    `<div class="brow act"><span>${t('actual')}</span><b>${a}%</b><div class="trk">${g > 0 ? `<span class="gap" style="left:${a}%;width:${g}%">${t('behind')(g)}</span>` : ''}<i style="width:${a}%"></i></div></div>`;
+    `<div class="brow act"><span>${t('actual')}</span><b>${a}%</b><div class="trk">${g > 0 ? `<span class="gap" style="left:${a}%;width:${g}%"></span>` : ''}<i style="width:${a}%"></i></div>${g > 0 ? `<em class="gapl" style="--gl:${a + g / 2}%">${t('behind')(g)}</em>` : ''}</div>`;
   let h = '';
   PHASES.forEach(ph => {
     const n = ph.tasks.filter(k => state[k.id]).length;
@@ -784,6 +797,8 @@ function renderPhases() {
       return `<li class="${d ? 'ok' : ''}"><input type="checkbox" id="c-${k.id}" data-t="${k.id}" ${d ? 'checked' : ''}><label for="c-${k.id}"><span class="t">${L(k.t)}</span><span class="n">${L(k.n)}</span></label><span class="tag${late ? ' go' : ''}">${d ? t('doneWk')(d) : late ? t('late') : t('planWk')(k.plan)}</span></li>`;
     }).join('')}</ul></div><div class="art" aria-hidden="true">${ART[p.id]()}</div></article>`;
   }).join('<div class="phgap" aria-hidden="true"></div>');
+  // crop each drawing to its own bounds so it fills its box instead of floating in empty margins
+  document.querySelectorAll('#phases .art svg').forEach(s => { try { const b = s.getBBox(), p = 10; if (b.width > 0) s.setAttribute('viewBox', `${b.x - p} ${b.y - p} ${b.width + 2 * p} ${b.height + 2 * p}`); } catch (e) {} });
   if (typeof sizePhases === 'function') sizePhases();
 }
 $('phases').addEventListener('change', e => {
@@ -869,18 +884,38 @@ $('day').addEventListener('click', e => {
 
 /* language */
 function applyLang() {
-  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  document.documentElement.lang = lang === 'en' ? 'en' : sc ? 'zh-Hans' : 'zh-Hant';
   document.querySelectorAll('[data-k]').forEach(el => { const v = t(el.dataset.k); if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-kp]').forEach(el => el.placeholder = t(el.dataset.kp));
-  $('langbtn').textContent = t('switchTo');
+  $('langbtn').textContent = lang === 'en' ? '繁' : sc ? 'EN' : '简';
+  $('langbtn').setAttribute('aria-label', lang === 'en' ? '切換至繁體中文' : sc ? 'Switch to English' : '切换至简体中文');
   $('addtxt').textContent = editing ? t('saveEdit') : t('add');
   renderProgress(); renderPhases(); renderMeets(); renderDay(); renderLib(); showPub();
+  document.title = sc ? toS(BASE_TITLE) : BASE_TITLE; scNode(document.body);
 }
 $('langbtn').addEventListener('click', () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  try { localStorage.setItem('mres-lang', lang); } catch (e) {}
+  // cycle: traditional -> simplified -> English -> traditional
+  if (lang === 'zh' && !sc) sc = true; else if (sc) { sc = false; lang = 'en'; } else lang = 'zh';
+  if (!sc) location.reload(); // converted text cannot be turned back, so reload for traditional or English
+  try { localStorage.setItem('mres-lang', lang === 'en' ? 'en' : sc ? 'sc' : 'zh'); } catch (e) {}
   applyLang();
 });
+
+/* simplified Chinese: character map from OpenCC t2s for the characters on this page */
+const SCP = '並并乾干亞亚佈布併并來来係系個个們们倫伦偽伪備备傳传僅仅億亿優优儲储兒儿內内兩两凍冻別别刪删則则劃划動动務务勝胜匯汇區区協协參参員员問问啟启單单嘗尝嚴严囑嘱國国圍围圖图團团執执報报壓压娛娱學学實实審审寫写專专尋寻對对導导層层屬属師师幫帮幾几庫库廣广張张強强彙汇後后從从徵征態态慮虑應应採采換换損损撲扑擇择擊击擔担據据擬拟擴扩數数斷断於于時时暫暂會会條条構构樂乐標标樣样機机檢检檻槛欄栏權权歐欧歷历歸归決决沒没況况洩泄淨净測测準准滯滞潛潜瀏浏為为無无狀状狹狭獨独獻献現现環环產产異异當当疊叠療疗發发監监確确碼码礎础礙碍種种積积穩稳竇窦筆笔節节範范篩筛簡简簽签籤签紀纪約约納纳細细組组結结絡络給给統统經经綜综維维網网線线編编練练縱纵總总續续義义習习聖圣聯联聲声脈脉腦脑臟脏臨临與与萬万蓋盖薦荐藥药處处術术衝冲裏里補补裝装製制見见規规覽览計计訊讯討讨訓训記记設设診诊註注評评詞词詢询試试話话詳详認认誕诞誤误說说調调談谈請请論论謝谢謹谨證证識识議议讀读變变負负貢贡資资賴赖蹤踪軸轴較较載载輯辑輸输轉转迴回這这連连週周進进運运過过達达遙遥遠远適适遲迟選选還还邊边邏逻郵邮醫医釋释錄录錯错鐘钟長长門门開开間间閱阅關关陽阳隊队階阶際际隨随險险隱隐離离難难雲云電电響响頁页項项須须預预頓顿領领題题額额類类顧顾顫颤顯显風风饋馈驗验驟骤體体點点齊齐齡龄';
+const SCM = new Map(); for (let i = 0; i < SCP.length; i += 2) SCM.set(SCP[i], SCP[i + 1]);
+const toS = s => s.replace(/[\u3400-\u9fff]/g, ch => SCM.get(ch) || ch);
+const BASE_TITLE = document.title;
+const scSkip = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest('textarea,script,style'); };
+function scText(n) { if (scSkip(n)) return; const v = toS(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+function scNode(root) {
+  if (!sc || !root) return;
+  if (root.nodeType === 3) return scText(root);
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) scText(n);
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e => ['placeholder', 'aria-label', 'title'].forEach(a => { const x = e.getAttribute(a); if (x) { const y = toS(x); if (y !== x) e.setAttribute(a, y); } }));
+}
+const scObs = new MutationObserver(ms => { if (!sc) return; ms.forEach(m => m.type === 'characterData' ? scText(m.target) : m.addedNodes.forEach(scNode)); });
+scObs.observe(document.body, { childList: true, subtree: true, characterData: true });
 
 /* menu and active tab */
 const ov = $('ov'), mbtn = $('mbtn');
