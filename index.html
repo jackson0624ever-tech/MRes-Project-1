@@ -936,6 +936,7 @@ function sizePhases() {
   const st = document.querySelector('#weeks .stack'); if (!st) return;
   st.style.removeProperty('--phh'); st.style.removeProperty('--arth');
   const ph = [...st.querySelectorAll('.ph')];
+  if (!ph.length) return;
   if (innerWidth <= 900) {
     // phones: each card scrolls fully into view, then pins by its bottom edge while the next card slides over it
     const vh = innerHeight;
