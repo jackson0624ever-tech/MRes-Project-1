@@ -385,7 +385,7 @@ html{scroll-snap-type:y proximity}
     <a href="#weeks"><i>02</i><span><b data-k="nWeeks">週計劃</b><small data-k="mWeeks">第 1 至 21 週的任務</small></span><em aria-hidden="true">→</em></a>
     <a href="#planner"><i>03</i><span><b data-k="nPlan">時間表</b><small data-k="mPlan">安排明天：健身、補習、MRes</small></span><em aria-hidden="true">→</em></a>
     <p class="ovgrp" data-k="mPages">獨立頁面</p>
-    <a href="#meet" class="ovlib"><i>04</i><span><b data-k="nMeet">導師會議</b><small data-k="mMeet">與導師的七次會議</small></span><em aria-hidden="true">↗</em></a>
+    <a href="#meet" class="ovlib"><i>04</i><span><b data-k="nMeet">導師會議</b><small data-k="mMeet">與導師的六次會議</small></span><em aria-hidden="true">↗</em></a>
     <a href="#lib" class="ovlib"><i>05</i><span><b data-k="nLib">文獻庫</b><small data-k="mLib">與研究相關的論文摘要，每日更新</small></span><em aria-hidden="true">↗</em></a>
   </div>
 </div>
@@ -451,8 +451,8 @@ html{scroll-snap-type:y proximity}
 <section class="sec page" id="meet" role="dialog" aria-modal="true" aria-label="導師會議"><div class="wrap">
   <a class="pageback" href="#top" data-k="libBack">← 返回主頁</a><br>
   <span class="eyebrow" data-k="nMeet">導師會議</span>
-  <h2 data-k="mTitle">與 Arun 的七次會議</h2>
-  <p style="color:var(--mute);margin:18px 0 30px;max-width:64ch" data-k="mLede">首兩次會議的日期取自 Daily Routine 文件；標有「約」的日期由對話紀錄推算。展開每一項後，可在右方補充準確日期及筆記。</p>
+  <h2 data-k="mTitle">與 Arun 的六次會議</h2>
+  <p style="color:var(--mute);margin:18px 0 30px;max-width:64ch" data-k="mLede">日期及時間取自會議時間表；第 3 至第 5 次會議的內容由對話紀錄整理。展開每一項後，可在右方補充筆記。</p>
   <div id="meets"></div>
   <div class="ask">
     <div><h3 data-k="askT">下次會議要問</h3><p style="margin-top:8px;color:#ffd9dd" data-k="askS">來自 12 月 12 日的 MIMIC-IV-ECG 文件</p></div>
@@ -548,11 +548,11 @@ const L = o => (o && typeof o === 'object') ? o[lang] : o;
 
 const T = {
 zh: { nProg: '進度', nWeeks: '週計劃', nMeet: '導師會議', nPlan: '時間表', nLib: '文獻庫', mLib: '與研究相關的論文摘要，每日更新', libT: '與研究相關的文獻', libL: '每篇文獻均附摘要、方法、結果、討論、限制，以及與本研究的關係。點擊卡片閱讀詳情。', libQ: '搜尋標題或作者', pvBack: '← 返回文獻庫', all: '全部', pvSum: '一句總結', pvAbs: '摘要', pvMet: '方法', pvRes: '結果', pvDis: '討論', pvLim: '限制', pvRel: '與本研究的關係', pvSrc: '資料來源', pvOpen: '開啟原文', pvAdded: '加入日期', libNew: '新', libNone: '沒有符合的文獻。', libLoad: '正在載入文獻…', libOff: '文獻庫需要在 Claude 開啟此網站才能讀取。', libCount: n => `共 ${n} 篇，每日自動加入新文獻。`, notFound: '找不到這篇文獻。',
-  mProg: '計劃與實際完成度', mWeeks: '第 1 至 21 週的任務', mMeet: '與導師的七次會議', mPlan: '安排明天：健身、補習、MRes',
+  mProg: '計劃與實際完成度', mWeeks: '第 1 至 21 週的任務', mMeet: '與導師的六次會議', mPlan: '安排明天：健身、補習、MRes',
   title: '融合 ECG 與 EHR 的多模態深度學習：早期檢測結構性心臟病', lead: '在症狀出現之前找出心臟衰竭、瓣膜疾病及肺動脈高壓。', leadSup: 'Supervisor: Dr. Arunashis Sau', heb: 'Imperial MRes 研究項目', hlPH: '肺動脈高壓', hlPHs: '肺動脈・右心室', hlVD: '瓣膜疾病', hlVDs: '三尖瓣・二尖瓣', hlHF: '心臟衰竭', hlHFs: '左心室', 
   sWeek: '目前週數（共 21 週）', sPct: '任務完成', sDays: '天後提交論文', fNext: '下次會議', fQ: '聖誕後見面：先確認表型標籤', fBtn: '查看會議',
-  tlTitle: '21 週時間軸', wTitle: '從數據到論文的五個階段', mTitle: '與 Arun 的七次會議',
-  mLede: '首兩次會議的日期取自 Daily Routine 文件；標有「約」的日期由對話紀錄推算。展開每一項後，可在右方補充準確日期及筆記。',
+  tlTitle: '21 週時間軸', wTitle: '從數據到論文的五個階段', mTitle: '與 Arun 的六次會議',
+  mLede: '日期及時間取自會議時間表；第 3 至第 5 次會議的內容由對話紀錄整理。展開每一項後，可在右方補充筆記。',
   askT: '下次會議要問', askS: '來自 12 月 12 日的 MIMIC-IV-ECG 文件',
   pTitle: '安排明天的時間表', pLede: '選擇日期及類別，填寫時間，再說明這項任務的具體內容。',
   fDay: '日期', tmr: '明天', fCat: '類別', cGym: '健身', cTut: '補習', cMres: 'MRes', cFun: '娛樂', cRest: '休息', cBfast: '早餐', cLunch: '午餐', cDinner: '晚餐', fTime: '時間', to: '至',
@@ -574,11 +574,11 @@ zh: { nProg: '進度', nWeeks: '週計劃', nMeet: '導師會議', nPlan: '時�
   saved: '已儲存。', savedLocal: '已儲存於此瀏覽器。', saveFail: '無法儲存，暫存於此瀏覽器。', badTime: '結束時間必須晚於開始時間。',
   switchTo: 'EN' },
 en: { nProg: 'Progress', nWeeks: 'Weekly plan', nMeet: 'Meetings', nPlan: 'Timetable', nLib: 'Library', mLib: 'Summaries of related papers, updated daily', libT: 'Publications for this study', libL: 'Each paper comes with its abstract, methods, results, discussion, limitations and why it matters here. Click a card to read it.', libQ: 'Search title or author', pvBack: '← Back to library', all: 'All', pvSum: 'In one sentence', pvAbs: 'Abstract', pvMet: 'Methods', pvRes: 'Results', pvDis: 'Discussion', pvLim: 'Limitations', pvRel: 'Why it matters here', pvSrc: 'Source', pvOpen: 'Open the original', pvAdded: 'Added', libNew: 'New', libNone: 'No matching papers.', libLoad: 'Loading papers…', libOff: 'Open this site in Claude to read the library.', libCount: n => `${n} papers; new ones are added every day.`, notFound: 'That paper could not be found.',
-  mProg: 'Planned versus actual', mWeeks: 'Tasks for weeks 1 to 21', mMeet: 'Seven supervisor meetings', mPlan: 'Plan tomorrow: gym, tutoring, MRes',
+  mProg: 'Planned versus actual', mWeeks: 'Tasks for weeks 1 to 21', mMeet: 'Six supervisor meetings', mPlan: 'Plan tomorrow: gym, tutoring, MRes',
   title: 'Multimodal AI for Early Detection of Structural Heart Diseases', lead: 'Finding heart failure, valvular disease and pulmonary hypertension before symptoms appear.', leadSup: 'Supervisor: Dr. Arunashis Sau', heb: 'Imperial MRes project', hlPH: 'Pulmonary hypertension', hlPHs: 'Pulmonary artery, right ventricle', hlVD: 'Valvular disease', hlVDs: 'Tricuspid and mitral valves', hlHF: 'Heart failure', hlHFs: 'Left ventricle', 
   sWeek: 'Current week (of 21)', sPct: 'Tasks done', sDays: 'Days to thesis deadline', fNext: 'Next meeting', fQ: 'After Christmas: confirm phenotype labels', fBtn: 'See meetings',
-  tlTitle: '21-week timeline', wTitle: 'Five stages from data to thesis', mTitle: 'Seven meetings with Arun',
-  mLede: 'The first two dates come from the Daily Routine document; dates marked "about" are estimated from chat records. Open each meeting to add the exact date and your notes.',
+  tlTitle: '21-week timeline', wTitle: 'Five stages from data to thesis', mTitle: 'Six meetings with Arun',
+  mLede: 'Dates and times come from the meeting schedule; notes for meetings 3 to 5 are compiled from chat records. Open each meeting to add your notes.',
   askT: 'To ask next time', askS: 'From the 12 December MIMIC-IV-ECG document',
   pTitle: 'Plan tomorrow', pLede: 'Pick a day and a category, set the time, and describe what the task is for.',
   fDay: 'Day', tmr: 'Tomorrow', fCat: 'Category', cGym: 'Gym', cTut: 'Tutoring', cMres: 'MRes', cFun: 'Leisure', cRest: 'Rest', cBfast: 'Breakfast', cLunch: 'Lunch', cDinner: 'Dinner', fTime: 'Time', to: 'to',
@@ -654,25 +654,22 @@ const PHASES = [
 const TASKS = PHASES.flatMap(p => p.tasks);
 
 const MEETS = [
-  { id: 'm1', date: { zh: '10 月 13 日 · Teams', en: '13 Oct · Teams' }, title: { zh: '首次會議：數據與工具', en: 'First meeting: data and tools' },
+  { id: 'm1', date: { zh: '10 月 13 日 上午 9:00 · Teams', en: '13 Oct, 9:00 am · Teams' }, title: { zh: '首次會議：數據與工具', en: 'First meeting: data and tools' },
     pts: { zh: ['工作地點：Hammersmith Hospital（Wolfson Building）', '數據為 PhysioNet 上的 MIMIC-IV；須完成 CITI「Data or Specimens Only Research」培訓及簽署數據使用協議，審批約需數週，可列 Arun 為推薦人', '模組：hosp 與 icu（結構化 EHR）、MIMIC-IV-Note（臨床筆記）、MIMIC-IV-ECG（12 導程 ECG）', '工具：PyTorch（不用 TensorFlow）、Hugging Face Transformers，先用可在手提電腦執行的小模型', '嘗試重現三篇文獻：CODE-15 數據集、automatic-ecg-diagnosis、Ribeiro 等（Nature Communications 2020）', 'EHR transformer 使用 CLMBR-T-base；熟悉 Imperial HPC'], en: ['Based at Hammersmith Hospital (Wolfson Building)', 'Data: MIMIC-IV on PhysioNet; needs CITI "Data or Specimens Only Research" training and a signed data use agreement, which takes a few weeks; list Arun as reference', 'Modules: hosp and icu (structured EHR), MIMIC-IV-Note (clinical notes), MIMIC-IV-ECG (12-lead ECGs)', 'Tools: PyTorch (not TensorFlow) and Hugging Face Transformers, starting with a small model that runs on a laptop', 'Try to reproduce three papers: the CODE-15 dataset, automatic-ecg-diagnosis, and Ribeiro et al. (Nature Communications 2020)', 'Use CLMBR-T-base as the EHR transformer; get familiar with Imperial HPC'] },
     act: { zh: '申請 PhysioNet 認證，熟悉 MIMIC 文件與 HPC', en: 'Apply for PhysioNet credentialing; read the MIMIC docs and HPC guide' } },
-  { id: 'm2', date: { zh: '10 月 21 日 · 面談', en: '21 Oct · in person' }, title: { zh: '確定文獻回顧範圍', en: 'Literature review scope' },
+  { id: 'm2', date: { zh: '10 月 21 日 上午 9:30 · 面談', en: '21 Oct, 9:30 am · in person' }, title: { zh: '確定文獻回顧範圍', en: 'Literature review scope' },
     pts: { zh: ['疾病檢測及預測', '為何使用基礎模型', '自監督機器學習', 'Embeddings 的概念', '以 transformer 處理 EHR 數據', '熟悉其他開源數據及開源基礎模型 embeddings'], en: ['Disease detection and prediction', 'Why we use foundation models', 'Self-supervised machine learning', 'What embeddings are', 'EHR data with transformers', 'Other open-source datasets and open-source foundation embeddings'] },
     act: { zh: '按以上範圍撰寫文獻回顧', en: 'Write the literature review along these areas' } },
-  { id: 'm3', date: { zh: '約 12 月 6 日', en: 'About 6 Dec' }, title: { zh: '先做 EHR，確認數據範圍', en: 'EHR first; data scope' },
+  { id: 'm3', date: { zh: '10 月 27 日 上午 10:15 · Teams', en: '27 Oct, 10:15 am · Teams' }, title: { zh: '先做 EHR，確認數據範圍', en: 'EHR first; data scope' },
     pts: { zh: ['先處理 EHR，再處理 ECG；使用 CLMBR-T-base 提取 embeddings', 'Run 1 不設篩選；Run 2 只納入住院超過 24 小時者，再比較兩者表現', 'MIMIC-IV 3.1 與 ED 兩者都需要，並在 HPC 上處理', 'Run 2 計入出院後一年內的死亡'], en: ['EHR before ECG; extract embeddings with CLMBR-T-base', 'Run 1 unfiltered; Run 2 only stays over 24 h; compare the two', 'Both MIMIC-IV 3.1 and ED are needed, processed on HPC', 'Run 2 counts deaths up to 1 year after discharge'] },
     act: { zh: '下載 3.1 與 ED，轉換為 MEDS，執行 Run 1 及 Run 2', en: 'Download 3.1 and ED, convert to MEDS, run Run 1 and Run 2' } },
-  { id: 'm4', date: { zh: '約 12 月 8 日', en: 'About 8 Dec' }, title: { zh: '三個目標', en: 'Three objectives' },
+  { id: 'm4', date: { zh: '11 月 16 日 上午 10:30 · 面談', en: '16 Nov, 10:30 am · in person' }, title: { zh: '三個目標', en: 'Three objectives' },
     pts: { zh: ['Objective 1：逐項套用條件統計人數，解釋為何只剩約 6,000 人', 'Objective 2：下次會議提交 MIMIC → CLMBR-T 流程簡報', 'Objective 3：以 ECG 基礎模型從 CODE-15 提取 embeddings，重現 6 個標籤分類，再做死亡預測'], en: ['Objective 1: apply each criterion in turn, count patients, explain why only about 6,000 remain', 'Objective 2: bring MIMIC → CLMBR-T pipeline slides to the next meeting', 'Objective 3: extract CODE-15 embeddings with ECG foundation models, reproduce the 6-label task, then predict mortality'] },
     act: { zh: '先做 Objective 3，會議前再準備 Objective 2', en: 'Do Objective 3 first; prepare Objective 2 before the meeting' } },
-  { id: 'm5', date: { zh: '12 月 10 日', en: '10 Dec' }, title: { zh: '選定 ECG 模型', en: 'Choosing ECG models' },
-    pts: { zh: ['暫時只用 ECGFounder 與 DeepECG-SSL', 'CAPE 權重未公開，暫不處理', 'Run 1 / Run 2 結果：「Looks good」'], en: ['Only ECGFounder and DeepECG-SSL for now', 'CAPE weights are not public; skip it', 'Run 1 / Run 2 results: "Looks good"'] },
-    act: { zh: '兩個模型都完成 6 個標籤的 probe', en: 'Run the 6-label probes for both models' } },
-  { id: 'm6', date: { zh: '12 月 11 日', en: '11 Dec' }, title: { zh: '加入 MLP、開始 MIMIC-ECG、加快進度', en: 'Add MLP, start MIMIC-ECG, speed up' },
-    pts: { zh: ['CODE-15 與 EHR 都要做 MLP', '開始處理 MIMIC-IV-ECG', '死亡預測：C-index，另加 1、2、5 年 AUROC', '起步稍慢可以理解，但現在需要追回進度'], en: ['MLP on both CODE-15 and EHR', 'Start on MIMIC-IV-ECG', 'Mortality: C-index plus 1-, 2- and 5-year AUROC', 'The slow start is understood, but time must be made up now'] },
-    act: { zh: '關鍵路線：MIMIC-ECG embeddings → 疾病標籤 → 融合 → 評估', en: 'Critical path: MIMIC-ECG embeddings → phenotype labels → fusion → evaluation' } },
-  { id: 'm7', date: { zh: '12 月 15 日 · Teams', en: '15 Dec · Teams' }, title: { zh: '標籤來源、表型定義與下一步', en: 'Label sources, phenotypes and next steps' },
+  { id: 'm5', date: { zh: '12 月 2 日 下午 12:30 · Teams', en: '2 Dec, 12:30 pm · Teams' }, title: { zh: '選定 ECG 模型、加入 MLP、加快進度', en: 'ECG models, MLP and speeding up' },
+    pts: { zh: ['暫時只用 ECGFounder 與 DeepECG-SSL', 'CAPE 權重未公開，暫不處理', 'Run 1 / Run 2 結果：「Looks good」', 'CODE-15 與 EHR 都要做 MLP', '開始處理 MIMIC-IV-ECG', '死亡預測：C-index，另加 1、2、5 年 AUROC', '起步稍慢可以理解，但現在需要追回進度'], en: ['Only ECGFounder and DeepECG-SSL for now', 'CAPE weights are not public; skip it', 'Run 1 / Run 2 results: "Looks good"', 'MLP on both CODE-15 and EHR', 'Start on MIMIC-IV-ECG', 'Mortality: C-index plus 1-, 2- and 5-year AUROC', 'The slow start is understood, but time must be made up now'] },
+    act: { zh: '兩個模型都完成 6 個標籤的 probe；關鍵路線：MIMIC-ECG embeddings → 疾病標籤 → 融合 → 評估', en: 'Run the 6-label probes for both models; critical path: MIMIC-ECG embeddings → phenotype labels → fusion → evaluation' } },
+  { id: 'm7', date: { zh: '12 月 15 日 下午 4:30 · Teams', en: '15 Dec, 4:30 pm · Teams' }, title: { zh: '標籤來源、表型定義與下一步', en: 'Label sources, phenotypes and next steps' },
     pts: { zh: ['流程圖及 ECG 與 EHR 共用的 70/10/20 分組（seed 42）：沒有問題', 'MIMIC-ECG 的 6 個標籤沒有可靠的標準答案（來自 ECG 機自動報告，未經醫生覆核），因此 6 個標籤的任務只在 CODE-15 進行', 'MIMIC-ECG 的死亡預測正確，保留；主要分析以全部 ECG 訓練，驗證及測試每人用一份 ECG', 'MLP 與 LR 結果相近，但仍要保留 MLP 結果寫入論文', 'MIMIC 中位追蹤期只有 1.35 年，2 年及 5 年 AUROC 偏低屬預期之內；ECG 模型明顯優於年齡 + 性別基線', '可以使用 AI，但必須明白每一個步驟；每條流程圖都要加上「標籤從哪裏來」', '表型：跟隨 EchoNext 論文以心臟超聲波定義心臟衰竭、肺動脈高壓及瓣膜病；舒張功能障礙改用我引用的指引；心臟衰竭以超聲波標籤為主、ICD 標籤為次要分析'], en: ['Flowcharts and the shared 70/10/20 ECG and EHR split (seed 42): fine', 'MIMIC-ECG six labels have no reliable ground truth (machine-generated reports, no cardiologist over-read), so the six-label task is CODE-15 only', 'MIMIC-ECG mortality is correct and stays; main analysis trains on all ECGs and validates and tests on one ECG per patient', 'MLP and LR are similar, but keep the MLP results for the thesis', 'MIMIC median follow-up is only 1.35 years, so weaker 2- and 5-year AUROC is expected; ECG models clearly beat the age + sex baseline', 'Using AI is fine, but I must understand every step; add a "where the labels come from" step to every flowchart', 'Phenotypes: follow the EchoNext paper\'s echo definitions for heart failure, pulmonary hypertension and valve disease; diastolic dysfunction from the guideline I cited; heart failure uses echo labels as primary and ICD labels as secondary'] },
     act: { zh: 'CODE-15 死亡預測加做 LR 及 MLP；EHR 死亡預測加做 Cox 及 DeepSurv；查閱以 MIMIC EHR 預測死亡的文獻並比較 AUROC；把簡報電郵給 Arun；以 Discord 或電郵確認所有標籤後開始融合。下次會議在聖誕後', en: 'CODE-15 mortality: add LR and MLP; EHR mortality: add Cox and DeepSurv; compare our MIMIC EHR mortality AUROC with the literature; email the slides to Arun; confirm all labels by Discord or email, then start fusion. Next meeting after Christmas' } }
 ];
