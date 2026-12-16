@@ -215,7 +215,7 @@ b,.stats,.num,.brow,.weeks,.tm,.no,.dt{font-variant-numeric:tabular-nums}
 body.scrolled .bar::before,body:has(.page.open) .bar::before{opacity:1}
 /* design pass */
 :lang(zh-Hans) body{font-family:"Inter Tight","Noto Sans SC",system-ui,sans-serif}
-.gapl{grid-column:1/-1;justify-self:start;margin-left:clamp(0px,calc(var(--gl) - 4.5em),calc(100% - 9em));font-style:normal;font-size:13px;font-weight:600;color:var(--red-press);white-space:nowrap;line-height:1}
+.gapl{grid-column:1/-1;justify-self:start;margin-left:clamp(0px,calc(var(--gl) - 2.6em),calc(100% - 5.2em));font-style:normal;font-size:13px;font-weight:600;color:var(--red-press);white-space:nowrap;line-height:1}
 body:has(.page.open) .tabs a:not(.tpg).on{background:none;color:#222}
 .empty{min-height:220px;display:grid;place-items:center;align-content:center;gap:6px;line-height:1.7}
 .hero .lead .l1{text-wrap:pretty}
@@ -501,7 +501,7 @@ html{scroll-snap-type:y proximity}
   <p style="color:var(--mute);margin:18px 0 30px;max-width:64ch" data-k="mLede">第 3 至第 5 次會議的內容整理自會議錄音；每次會議下方列出至下次會議前的 Discord 跟進。展開每一項後，可在右方補充筆記。</p>
   <div id="meets"></div>
   <div class="ask">
-    <div><h3 data-k="askT">下次會議要問</h3><p style="margin-top:8px;color:#ffd9dd" data-k="askS">來自 12 月 12 日的 MIMIC-IV-ECG 文件</p></div>
+    <div><h3 data-k="askT">下次會議要問</h3><p style="margin-top:8px;color:#ffd9dd" data-k="askS">12 月 15 日會議後仍未解決的問題</p></div>
     <ol id="asklist"></ol>
   </div>
 </div></section>
@@ -599,7 +599,7 @@ zh: { nProg: '進度', nWeeks: '週計劃', nMeet: '導師會議', nPlan: '時�
   sWeek: '目前週數（共 21 週）', sPct: '任務完成', sDays: '天後提交論文', fNext: '下次會議', fQ: '聖誕後見面：先確認表型標籤', fBtn: '查看會議',
   tlTitle: '21 週時間軸', wTitle: '從數據到論文的五個階段', mTitle: '與 Arun 的六次會議',
   mLede: '第 3 至第 5 次會議的內容整理自會議錄音；每次會議下方列出至下次會議前的 Discord 跟進。展開每一項後，可在右方補充筆記。',
-  askT: '下次會議要問', askS: '來自 12 月 12 日的 MIMIC-IV-ECG 文件',
+  askT: '下次會議要問', askS: '12 月 15 日會議後仍未解決的問題',
   pTitle: '安排明天的時間表', pLede: '選擇日期及類別，填寫時間，再說明這項任務的具體內容。',
   fDay: '日期', tmr: '明天', fCat: '類別', cGym: '健身', cTut: '補習', cMres: 'MRes', cFun: '娛樂', cRest: '休息', cBfast: '早餐', cLunch: '午餐', cDinner: '晚餐', fTime: '時間', to: '至',
   fDesc: '描述：這項任務的具體內容', phDesc: '例如：改寫 EHR MLP 程式',
@@ -607,8 +607,8 @@ zh: { nProg: '進度', nWeeks: '週計劃', nMeet: '導師會議', nPlan: '時�
   ovTitle: '目錄', mHome: '主頁', mPages: '獨立頁面', libBack: '← 返回主頁',
   foot: '內容根據「心臟病早期檢測模型訓練」對話、Daily Routine 文件、研究計劃及 12 月 12 日 MIMIC-IV-ECG 文件整理，截至 2026 年 12 月 15 日。',
   week: w => `第 ${w} 週`, weeks: (a, b) => `第 ${a}–${b} 週`, nowChip: '目前 · ',
-  ptitle: (w, a, g) => g > 0 ? `第 ${w} 週已完成 ${a}%，<span class="g">比計劃落後 ${g} 個百分點</span>` : `第 ${w} 週已完成 ${a}%，<span class="g">與計劃一致</span>`,
-  planned: '計劃進度', actual: '實際進度', behind: g => `比計劃落後 ${g}%`, today: '今日',
+  ptitle: (w, a, g) => g > 0 ? `第 ${w} 週已完成 ${a}%，<span class="g">比計劃落後 ${g}%</span>` : `第 ${w} 週已完成 ${a}%，<span class="g">與計劃一致</span>`,
+  planned: '計劃進度', actual: '實際進度', behind: g => `落後 ${g}%`, today: '今日',
   actualCard: '實際完成', tasksOf: (n, m, p) => `${n} / ${m} 項任務 · 計劃應為 ${p}%`, nextUp: '下一步',
   doneOf: (n, m) => `${n} / ${m} 已完成`, doneWk: d => `第 ${d} 週完成`, late: '已延遲', planWk: p => `第 ${p} 週`,
   actLabel: '後續工作：', chatLabel: '會後 Discord 跟進（至下次會議前）', noteLabel: '我的筆記（準確日期、補充）', notePh: '例如：12 月 4 日於 Teams 會面，他亦提到……',
@@ -625,7 +625,7 @@ en: { nProg: 'Progress', nWeeks: 'Weekly plan', nMeet: 'Meetings', nPlan: 'Timet
   sWeek: 'Current week (of 21)', sPct: 'Tasks done', sDays: 'Days to thesis deadline', fNext: 'Next meeting', fQ: 'After Christmas: confirm phenotype labels', fBtn: 'See meetings',
   tlTitle: '21-week timeline', wTitle: 'Five stages from data to thesis', mTitle: 'Six meetings with Arun',
   mLede: 'Meetings 3 to 5 are compiled from the recordings; under each meeting is the Discord follow-up until the next one. Open each meeting to add your notes.',
-  askT: 'To ask next time', askS: 'From the 12 December MIMIC-IV-ECG document',
+  askT: 'To ask next time', askS: 'Still open after the 15 December meeting',
   pTitle: 'Plan tomorrow', pLede: 'Pick a day and a category, set the time, and describe what the task is for.',
   fDay: 'Day', tmr: 'Tomorrow', fCat: 'Category', cGym: 'Gym', cTut: 'Tutoring', cMres: 'MRes', cFun: 'Leisure', cRest: 'Rest', cBfast: 'Breakfast', cLunch: 'Lunch', cDinner: 'Dinner', fTime: 'Time', to: 'to',
   fDesc: 'Description: what this task is for', phDesc: 'e.g. Write the EHR MLP script',
@@ -633,8 +633,8 @@ en: { nProg: 'Progress', nWeeks: 'Weekly plan', nMeet: 'Meetings', nPlan: 'Timet
   ovTitle: 'Contents', mHome: 'Home', mPages: 'Separate page', libBack: '← Back to home',
   foot: 'Compiled from the heart disease early detection model training session, the Daily Routine document, the research plan and the 12 December MIMIC-IV-ECG document, as of 15 December 2026.',
   week: w => `Week ${w}`, weeks: (a, b) => `Weeks ${a}–${b}`, nowChip: 'Now · ',
-  ptitle: (w, a, g) => g > 0 ? `Week ${w}: ${a}% done, <span class="g">${g} points behind plan</span>` : `Week ${w}: ${a}% done, <span class="g">on plan</span>`,
-  planned: 'Planned', actual: 'Actual', behind: g => `${g}% behind plan`, today: 'Today',
+  ptitle: (w, a, g) => g > 0 ? `Week ${w}: ${a}% done, <span class="g">${g}% behind plan</span>` : `Week ${w}: ${a}% done, <span class="g">on plan</span>`,
+  planned: 'Planned', actual: 'Actual', behind: g => `${g}% behind`, today: 'Today',
   actualCard: 'Actually done', tasksOf: (n, m, p) => `${n} of ${m} tasks · plan says ${p}%`, nextUp: 'Next up',
   doneOf: (n, m) => `${n} of ${m} done`, doneWk: d => `Done wk ${d}`, late: 'Overdue', planWk: p => `Wk ${p}`,
   actLabel: 'Next: ', chatLabel: 'Discord follow-up (until the next meeting)', noteLabel: 'My notes (exact date, extra points)', notePh: 'e.g. Met on Teams on 4 Dec; he also mentioned…',
@@ -735,8 +735,8 @@ const MEETS = [
     pts: { zh: ['流程圖及 ECG 與 EHR 共用的 70/10/20 分組（seed 42）：沒有問題', 'MIMIC-ECG 的 6 個標籤沒有可靠的標準答案（來自 ECG 機自動報告，未經醫生覆核），因此 6 個標籤的任務只在 CODE-15 進行', 'MIMIC-ECG 的死亡預測正確，保留；主要分析以全部 ECG 訓練，驗證及測試每人用一份 ECG', 'MLP 與 LR 結果相近，但仍要保留 MLP 結果寫入論文', 'MIMIC 中位追蹤期只有 1.35 年，2 年及 5 年 AUROC 偏低屬預期之內；ECG 模型明顯優於年齡 + 性別基線', '可以使用 AI，但必須明白每一個步驟；每條流程圖都要加上「標籤從哪裏來」', '表型：跟隨 EchoNext 論文以心臟超聲波定義心臟衰竭、肺動脈高壓及瓣膜病；舒張功能障礙改用我引用的指引；心臟衰竭以超聲波標籤為主、ICD 標籤為次要分析'], en: ['Flowcharts and the shared 70/10/20 ECG and EHR split (seed 42): fine', 'MIMIC-ECG six labels have no reliable ground truth (machine-generated reports, no cardiologist over-read), so the six-label task is CODE-15 only', 'MIMIC-ECG mortality is correct and stays; main analysis trains on all ECGs and validates and tests on one ECG per patient', 'MLP and LR are similar, but keep the MLP results for the thesis', 'MIMIC median follow-up is only 1.35 years, so weaker 2- and 5-year AUROC is expected; ECG models clearly beat the age + sex baseline', 'Using AI is fine, but I must understand every step; add a "where the labels come from" step to every flowchart', 'Phenotypes: follow the EchoNext paper\'s echo definitions for heart failure, pulmonary hypertension and valve disease; diastolic dysfunction from the guideline I cited; heart failure uses echo labels as primary and ICD labels as secondary'] },
     act: { zh: 'CODE-15 死亡預測加做 LR 及 MLP；EHR 死亡預測加做 Cox 及 DeepSurv；查閱以 MIMIC EHR 預測死亡的文獻並比較 AUROC；把簡報電郵給 Arun；以 Discord 或電郵確認所有標籤後開始融合。下次會議在聖誕後', en: 'CODE-15 mortality: add LR and MLP; EHR mortality: add Cox and DeepSurv; compare our MIMIC EHR mortality AUROC with the literature; email the slides to Arun; confirm all labels by Discord or email, then start fusion. Next meeting after Christmas' } }
 ];
-const ASK = { zh: ['標籤與死亡定義是否合適？（borderline 1dAVb、BBB 型傳導阻滯計入；incomplete BBB、心房撲動不計）', '死亡預測是否加入 embedding + 年齡 + 性別模型？', 'EHR 死亡預測是否加入 Cox 模型？', 'DeepECG-SSL 預處理存在衝突（250 Hz 與 500 Hz、z-score），以及 CODE-15 數據洩漏風險', 'Objective 2：MIMIC → CLMBR-T 流程簡報'],
-  en: ['Are the label and mortality definitions OK? (borderline 1dAVb and BBB-type conduction defect counted; incomplete BBB and atrial flutter not)', 'Add an embedding + age + sex model for mortality?', 'Add a Cox model for EHR mortality?', 'DeepECG-SSL preprocessing conflict (250 vs 500 Hz, z-score) and CODE-15 leakage risk', 'Objective 2: MIMIC → CLMBR-T pipeline slides'] };
+const ASK = { zh: ['心臟衰竭的 EF 門檻定為多少？舒張功能障礙是否沿用我引用的指引？', 'LVH 是否列為獨立表型？ECG 與心臟超聲波最多可相隔多久？', 'MIMIC-ECG 死亡預測：驗證及測試時每人保留哪一份 ECG（第一份、最後一份或隨機）？', '中位追蹤期只有 1.35 年，論文應以哪個時間點的 AUROC 為主要結果？', '融合先做串接（concatenation）及晚期融合，再做交叉注意力，次序是否合適？'],
+  en: ['What EF cut-off defines heart failure? Should diastolic dysfunction follow the guideline I cited?', 'Is LVH a separate phenotype? What is the longest allowed gap between an ECG and its echo?', 'MIMIC-ECG mortality: which ECG per patient is kept for validation and test (first, last or random)?', 'With a median follow-up of only 1.35 years, which time point should be the main AUROC in the thesis?', 'Is the fusion order right: concatenation and late fusion first, then cross-attention?'] };
 
 /* storage */
 let db = null;
