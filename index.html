@@ -215,7 +215,7 @@ b,.stats,.num,.brow,.weeks,.tm,.no,.dt{font-variant-numeric:tabular-nums}
 @media(max-width:700px){body.scrolled .bar::before,body:has(.page.open) .bar::before{opacity:1}}
 @media(max-width:640px){
   .ph{padding:20px 18px;gap:16px}
-  .ph .art{padding:8px}.ph .art svg{max-height:132px;width:auto;max-width:100%}
+  .ph .art{padding:6px}.ph .art svg{width:100%;max-height:none}
   .ph li{grid-template-columns:24px minmax(0,1fr);gap:4px 10px}
   .ph .tag{grid-column:2;justify-self:start;margin-top:4px}
   .ph h3{font-size:28px}
@@ -384,11 +384,13 @@ html{scroll-snap-type:y proximity}
   #weeks .meter{margin:clamp(6px,1.4dvh,16px) 0 4px}
   #weeks .ph ul{margin-top:clamp(4px,1dvh,14px)}
   #weeks .ph li{padding:clamp(4px,1dvh,10px) 0}
-  /* a phase with many tasks drops its picture and lists tasks in two columns, so it still fits one screen */
-  #weeks .ph.many{grid-template-columns:minmax(0,1fr)}
-  #weeks .ph.many .art{display:none}
-  #weeks .ph.many ul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}
-  #weeks .ph .t{font-size:clamp(14px,2dvh,16px)}
+  /* a phase with many tasks keeps its picture beside the heading and lists tasks in two columns underneath, so it still fits one screen */
+  #weeks .ph.many{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:clamp(20px,2.4vw,36px);row-gap:0}
+  #weeks .ph.many>div:first-child{display:contents}
+  #weeks .ph.many .when,#weeks .ph.many h3,#weeks .ph.many .meter,#weeks .ph.many .cnt{grid-column:1}
+  #weeks .ph.many .art{grid-column:2;grid-row:1/5;align-self:stretch;margin-bottom:clamp(8px,1.4dvh,16px)}
+  #weeks .ph.many .art svg{max-height:clamp(120px,24dvh,240px)}
+  #weeks .ph.many ul{grid-column:1/-1;grid-row:5;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}  #weeks .ph .t{font-size:clamp(14px,2dvh,16px)}
   #weeks .ph .n{font-size:clamp(12px,1.75dvh,14px);line-height:1.35}
   #weeks .art svg{max-height:calc(100dvh - 240px)}
 }
