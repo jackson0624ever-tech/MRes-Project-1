@@ -2,7 +2,15 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MRes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>MRes 研究進度</title>
 <meta name="claude:search" content="A red and white bilingual (Chinese and English) research progress site for a master's project on early detection of structural heart disease from ECG and EHR data. It opens with a light frosted hero of faint red ECG traces and a glass heart cut open like an anatomy diagram, filling the lower right of the hero beside a big top-left title, cropped by the bottom edge, with callouts for pulmonary hypertension, valvular disease and heart failure, then shows planned versus actual progress bars with a 21-week timeline, stacked cards for each project phase with tick boxes, numbered supervisor meeting notes, a publication library of paper cards that open a full summary page (abstract, methods, results, discussion, limitations), and a day planner for gym, tutoring and study blocks. Like an agency landing page or study tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,6 +210,17 @@ b,.stats,.num,.brow,.weeks,.tm,.no,.dt{font-variant-numeric:tabular-nums}
 .art{border-radius:var(--r-md);background:color-mix(in srgb,var(--f) 7%,transparent);display:grid;place-items:center;padding:12px;align-self:stretch}
 .art svg{width:100%;height:auto;max-height:520px}
 @media(max-width:900px){.ph{position:relative;top:0;grid-template-columns:minmax(0,1fr);min-height:0}.art{order:-1}}
+/* phone layout */
+.bar::before{content:'';position:fixed;left:0;right:0;top:0;height:72px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);opacity:0;transition:opacity .2s;pointer-events:none;z-index:-1}
+@media(max-width:700px){body.scrolled .bar::before,body:has(.page.open) .bar::before{opacity:1}}
+@media(max-width:640px){
+  .ph{padding:20px 18px;gap:16px}
+  .ph .art{padding:8px}.ph .art svg{max-height:132px;width:auto;max-width:100%}
+  .ph li{grid-template-columns:24px minmax(0,1fr);gap:4px 10px}
+  .ph .tag{grid-column:2;justify-self:start;margin-top:4px}
+  .ph h3{font-size:28px}
+}
+@supports(padding:max(0px)){@media(display-mode:standalone){.bar{top:max(12px,env(safe-area-inset-top))}}}
 
 /* meetings */
 .svc{border-top:1px solid var(--line)}
@@ -578,7 +597,7 @@ zh: { nProg: '進度', nWeeks: '週計劃', nMeet: '導師會議', nPlan: '時�
   fmt: d => `${d.getMonth() + 1} 月 ${d.getDate()} 日（星期${'日一二三四五六'[d.getDay()]}）`,
   hm: m => ((m >= 60 ? Math.floor(m / 60) + ' 小時' : '') + (m % 60 ? ' ' + (m % 60) + ' 分鐘' : '')).trim(),
   noDesc: '（未填寫描述）', edit: '修改', del: '刪除',
-  empty: '這一天尚未安排。<br>在左方選擇類別、填寫時間及描述，然後按「加入時間表」。',
+  empty: '這一天尚未安排。<br>選擇類別、填寫時間及描述，然後按「加入時間表」。',
   saved: '已儲存。', savedLocal: '已儲存於此瀏覽器。', saveFail: '無法儲存，暫存於此瀏覽器。', badTime: '結束時間必須晚於開始時間。',
   switchTo: 'EN' },
 en: { nProg: 'Progress', nWeeks: 'Weekly plan', nMeet: 'Meetings', nPlan: 'Timetable', nLib: 'Library', mLib: 'Summaries of related papers, updated daily', libT: 'Publications for this study', libL: 'Each paper comes with its abstract, methods, results, discussion, limitations and why it matters here. Click a card to read it.', libQ: 'Search title or author', pvBack: '← Back to library', all: 'All', pvSum: 'In one sentence', pvAbs: 'Abstract', pvMet: 'Methods', pvRes: 'Results', pvDis: 'Discussion', pvLim: 'Limitations', pvRel: 'Why it matters here', pvSrc: 'Source', pvOpen: 'Open the original', pvAdded: 'Added', libNew: 'New', libNone: 'No matching papers.', libLoad: 'Loading papers…', libOff: 'Open this site in Claude to read the library.', libCount: n => `${n} papers; new ones are added every day.`, notFound: 'That paper could not be found.',
@@ -748,6 +767,7 @@ function renderProgress() {
   $('nums').innerHTML = `<div class="num red"><small>${t('actualCard')}</small><b>${a}%</b><small>${t('tasksOf')(doneN(TOTALW), TASKS.length, p)}</small></div><div class="num"><small>${t('nextUp')}</small><ol>${next.map(k => `<li>${L(k.t)}</li>`).join('')}</ol></div>`;
 }
 
+addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 40), { passive: true });
 function renderPhases() {
   $('phases').innerHTML = PHASES.map(p => {
     const n = p.tasks.filter(k => state[k.id]).length, now = NOW >= p.w[0] && NOW <= p.w[1];
@@ -769,7 +789,7 @@ $('phases').addEventListener('change', e => {
 
 /* meetings */
 const mnotes = {};
-const openM = new Set(['m6']);
+const openM = new Set(['m7']);
 function renderMeets() {
   $('meets').innerHTML = MEETS.map((m, i) => `<details class="svc" data-id="${m.id}"${openM.has(m.id) ? ' open' : ''}><summary><span class="no">${String(i + 1).padStart(3, '0')}</span><span class="ttl">${L(m.title)}</span><span class="dt">${L(m.date)}</span><span class="plus" aria-hidden="true">+</span></summary><div class="body"><div><ul>${L(m.pts).map(p => `<li>${p}</li>`).join('')}</ul><p class="act"><b>${t('actLabel')}</b>${L(m.act)}</p>${m.chat ? `<div class="chat"><h4>${t('chatLabel')}</h4><ol>${m.chat.map(c => `<li><time>${L(c.d)}</time><span>${L(c.x)}</span></li>`).join('')}</ol></div>` : ''}</div><div><label for="n-${m.id}">${t('noteLabel')}</label><textarea id="n-${m.id}" data-m="${m.id}" placeholder="${esc(t('notePh'))}">${esc((mnotes[m.id] && mnotes[m.id].note) || '')}</textarea></div></div></details>`).join('');
   $('asklist').innerHTML = L(ASK).map(q => `<li>${q}</li>`).join('');
