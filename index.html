@@ -221,6 +221,9 @@ b,.stats,.num,.brow,.weeks,.tm,.no,.dt{font-variant-numeric:tabular-nums}
   .ph h3{font-size:28px}
   #ptitle .g{display:block;white-space:nowrap;margin-top:4px}
 }
+@media(max-width:900px){
+  .ph{position:sticky;top:var(--pt,80px)}
+}
 @supports(padding:max(0px)){@media(display-mode:standalone){.bar{top:max(12px,env(safe-area-inset-top))}}}
 
 /* meetings */
@@ -889,8 +892,14 @@ const tabs = [...document.querySelectorAll('.tabs a')];
 function sizePhases() {
   const st = document.querySelector('#weeks .stack'); if (!st) return;
   st.style.removeProperty('--phh');
-  if (innerWidth <= 900) return;
   const ph = [...st.querySelectorAll('.ph')];
+  if (innerWidth <= 900) {
+    // phones: each card scrolls fully into view, then pins by its bottom edge while the next card slides over it
+    const vh = innerHeight;
+    ph.forEach(p => p.style.setProperty('--pt', Math.min(80, vh - Math.ceil(p.getBoundingClientRect().height) - 16) + 'px'));
+    return;
+  }
+  ph.forEach(p => p.style.removeProperty('--pt'));
   const h = Math.ceil(Math.max(...ph.map(p => p.getBoundingClientRect().height)));
   st.style.setProperty('--phh', h + 'px');
 }
