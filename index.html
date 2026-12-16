@@ -422,19 +422,19 @@ html{scroll-snap-type:y proximity}
   #weeks .ph ul{margin-top:clamp(4px,1dvh,14px)}
   #weeks .ph li{padding:clamp(4px,1dvh,10px) 0}
   /* a phase with many tasks keeps its picture beside the heading and lists tasks in two columns underneath, so it still fits one screen */
-  #weeks .ph.many{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto auto auto;column-gap:clamp(20px,2.4vw,36px);row-gap:0}
+  #weeks .ph.many{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(20px,2.4vw,36px);row-gap:0}
   #weeks .ph.many>div:first-child{display:contents}
-  #weeks .ph.many .when,#weeks .ph.many h3{grid-column:1}#weeks .ph.many .meter,#weeks .ph.many .cnt{grid-column:1/-1}
-  #weeks .ph.many .art{grid-column:2;grid-row:1/4;align-self:stretch;margin-bottom:clamp(12px,2dvh,22px)}
+  #weeks .ph.many .when,#weeks .ph.many h3,#weeks .ph.many .meter,#weeks .ph.many .cnt{grid-column:1}
+  #weeks .ph.many .art{grid-column:2;grid-row:1/5;align-self:stretch;margin-bottom:clamp(12px,2dvh,22px)}
   #weeks .ph.many .art svg{width:100%;height:min(var(--arth,330px),clamp(150px,min(31dvh,50dvh - 170px),330px));max-height:none}
   #weeks .ph.many .art .an{display:none}
   #weeks .ph.many .art .aw{display:block;width:auto;max-width:100%}
   #weeks .ph.many .art{justify-self:end;width:fit-content;max-width:min(62vw,100%);align-self:start}
   #weeks .ph.many .when{grid-row:1}#weeks .ph.many h3{grid-row:2;font-size:clamp(26px,min(3.4vw,5.2dvh),48px)}
-  #weeks .ph.many .meter{grid-row:4;height:8px;margin:0 0 10px}
-  #weeks .ph.many .cnt{grid-row:5;margin-bottom:clamp(8px,1.4dvh,16px)}
+  #weeks .ph.many .meter{grid-row:3;align-self:end;height:8px;margin:12px 0 10px}
+  #weeks .ph.many .cnt{grid-row:4;align-self:start;margin-bottom:clamp(12px,2dvh,22px)}
   #weeks .ph.many .cnt b{font-size:clamp(18px,2.6dvh,24px)}
-  #weeks .ph.many ul{grid-column:1/-1;grid-row:6;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}  #weeks .ph .t{font-size:clamp(14px,2dvh,16px)}
+  #weeks .ph.many ul{grid-column:1/-1;grid-row:5;align-self:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px}  #weeks .ph .t{font-size:clamp(14px,2dvh,16px)}
   #weeks .ph .n{font-size:clamp(12px,1.75dvh,14px);line-height:1.35}
   #weeks .art svg{max-height:calc(100dvh - 240px)}
   #weeks .ph:not(.many) .art{padding:clamp(16px,2.4vw,32px)}
